@@ -2,6 +2,45 @@
 
 Instructions for AI agents working in this repository.
 
+## Fork notes (OpenClaw-Termux Pro)
+
+This repo is a fork of
+[mithun50/openclaw-termux](https://github.com/mithun50/openclaw-termux)
+at commit `5a4f3256b0d0ad6b8d6122ad16944bdb0d5d09cf` (Nov 12, 2026),
+plus the upstream [OpenClaw](https://github.com/openclaw/openclaw)
+gateway it wraps. Fork version is semver `1.0.0` (not upstream's
+date-based versions); the version lives in `package.json`,
+`flutter_app/pubspec.yaml` and `flutter_app/lib/constants.dart` and
+`npm test` asserts all three agree. Upstream attribution stays in
+place: `LICENSE` (MIT), `AppConstants.authorName` / `authorEmail`, and
+the README attribution section.
+
+Deliberate deviations from the house rules below, recorded here so
+nobody "fixes" them back:
+
+- **The application ID was changed** to `com.openclawtermuxpro.app`
+  (in `flutter_app/android/app/build.gradle` `defaultConfig` only).
+  The no-rename rule below protects upstream's update path; a fork is
+  a separate app that must coexist with upstream on one device, so it
+  needs its own ID. The `namespace` and the Kotlin package path
+  `com/nxg/openclawproot` are unchanged, and the method channel names
+  (`com.nxg.openclawproot/...`) are unchanged.
+- **GitHub URLs point at the fork placeholder**
+  `github.com/YOUR-GITHUB-USER/openclaw-termux-pro` (in
+  `constants.dart` and `package.json`) until the fork repo is
+  published; replace `YOUR-GITHUB-USER` with the real username then
+  (see `docs/BUILD-GUIDE.md`). The fork must never point users at
+  upstream releases.
+- **Analyze info count:** `flutter analyze` on Flutter 3.50 reports
+  0 errors, 0 warnings and 31 infos, all pre-existing
+  `deprecated_member_use` (26 `package:flutter/material.dart` imports,
+  4 Radio `groupValue`/`onChanged`, 1 `DropdownButtonFormField`
+  `value`). The "5 infos" claim below was true on an older Flutter.
+  `package:material_ui` does not exist in this SDK, so the
+  material.dart deprecations cannot be migrated away; new files use a
+  documented `// ignore` on that import only. New code must add zero
+  new analyze issues.
+
 ## Writing style (applies to code, comments, docs, commits, PRs)
 
 - **Never use em dashes (U+2014) or en dashes (U+2013).** Use a plain ASCII
@@ -55,9 +94,10 @@ npm test                 # includes the no-dash and version-consistency checks
 npx eslint .
 ```
 
-`flutter analyze` currently reports 5 pre-existing `deprecated_member_use`
-infos (Radio `groupValue`/`onChanged`, DropdownButtonFormField `value`). Zero
-**errors** is the bar.
+`flutter analyze` currently reports 31 pre-existing
+`deprecated_member_use` infos on Flutter 3.50 (see "Fork notes" above
+for the breakdown). Zero **errors** is the bar; new code must add zero
+new analyze issues of any kind.
 
 ### PRoot binaries are required for a working APK
 

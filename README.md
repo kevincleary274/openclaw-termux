@@ -1,49 +1,45 @@
-# OpenClaw
+# OpenClaw-Termux Pro
 
-[![Download APK](https://img.shields.io/badge/Download-APK-green?style=for-the-badge&logo=android)](https://github.com/mithun50/openclaw-termux/releases/latest)
-[![Build Flutter APK & AAB](https://github.com/mithun50/openclaw-termux/actions/workflows/flutter-build.yml/badge.svg)](https://github.com/mithun50/openclaw-termux/actions/workflows/flutter-build.yml)
-[![npm version](https://img.shields.io/npm/v/openclaw-termux?color=blue&label=npm)](https://www.npmjs.com/package/openclaw-termux)
+[![Download APK](https://img.shields.io/badge/Download-APK-green?style=for-the-badge&logo=android)](https://github.com/YOUR-GITHUB-USER/openclaw-termux-pro/releases/latest)
+[![Build Flutter APK & AAB](https://github.com/YOUR-GITHUB-USER/openclaw-termux-pro/actions/workflows/flutter-build.yml/badge.svg)](https://github.com/YOUR-GITHUB-USER/openclaw-termux-pro/actions/workflows/flutter-build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Node.js](https://img.shields.io/badge/Node.js-22-green?logo=node.js)](https://nodejs.org/)
 [![Android](https://img.shields.io/badge/Android-10%2B-brightgreen?logo=android)](https://www.android.com/)
-[![Flutter](https://img.shields.io/badge/Flutter-3.44-02569B?logo=flutter)](https://flutter.dev/)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/mithun50/openclaw-termux/pulls)
+[![Flutter](https://img.shields.io/badge/Flutter-3.50-02569B?logo=flutter)](https://flutter.dev/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/YOUR-GITHUB-USER/openclaw-termux-pro/pulls)
 
 <p align="center">
-  <img src="assets/ic_launcher.png" alt="OpenClaw App Mockup" width="700"/>
+  <img src="assets/ic_launcher.png" alt="OpenClaw-Termux Pro" width="700"/>
 </p>
 
-> Run **OpenClaw AI Gateway** on Android - standalone Flutter app with built-in terminal, web dashboard, optional dev tools, and one-tap setup. Also available as a Termux CLI package.
+> Run the **OpenClaw AI Gateway** on Android - standalone Flutter app
+> with browser control, Muse-like personal systems, privilege paths
+> and one-tap setup. Also available as a Termux CLI package, installed
+> straight from GitHub.
 
----
+**Fork of [mithun50/openclaw-termux](https://github.com/mithun50/openclaw-termux)**
+(fork point: commit `5a4f3256b0d0ad6b8d6122ad16944bdb0d5d09cf`, Nov 12,
+2026), which wraps the upstream
+[OpenClaw](https://github.com/openclaw/openclaw) gateway. Both upstreams
+are MIT-licensed; the LICENSE is kept, the upstream author (Mithun
+Gowda B) stays credited, and every upstream file is kept in this tree.
+What changed is in [CHANGELOG.md](CHANGELOG.md) under v1.0.0.
 
-## Sponsored By
-
-<p align="center">
-  <a href="https://bloome.im/agent/join/0qrf0mWD?ref=TPKB3AAW" target="_blank">
-    <img src="assets/bloome.png" alt="Bloome - Your AI Clone, Working 24/7" width="700"/>
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://bloome.im/app?ref=TPKB3AAW&utm_medium=github&utm_source=mithun50-openclaw-termux-ivor-202606">
-    <img src="https://img.shields.io/badge/Try%20Bloome-Join%20Now-blue?style=for-the-badge&logo=robot" alt="Try Bloome"/>
-  </a>
-</p>
-
-**[Bloome](https://bloome.im/app?ref=TPKB3AAW&utm_medium=github&utm_source=mithun50-openclaw-termux-ivor-202606)** is the IM platform built for multi-agent collaboration - where AI agents join your group chats as teammates, not just tools. Creators, coaches, therapists, advisors, and developers deploy **AI clones of themselves** that handle every audience conversation at any scale, 24/7.
-
-- **Deploy your AI clone** - configure it once with your expertise, tone, and knowledge
-- **Handle every conversation** - your clone talks to your audience so you don't have to
-- **Charge subscribers** - your expertise becomes a product. Free to start
-- **Multi-agent workspace** - AI agents with names, memory, and roles work together in shared group chats
-- **Works with any LLM** - build agents on Claude, GPT, Gemini, and more
-
-> Your expertise, working while you sleep. [Join Bloome today](https://bloome.im/app?ref=TPKB3AAW&utm_medium=github&utm_source=mithun50-openclaw-termux-ivor-202606) and deploy your AI clone for free.
+> **Setup note:** this fork ships with `YOUR-GITHUB-USER` as the
+> GitHub username in its URLs until the fork repo is published. The
+> maintainer replaces it with the real username after publishing (see
+> [Publish the fork on GitHub](#publish-the-fork-on-github)). Until
+> then, the Termux installer refuses to run with the placeholder and
+> the in-app update checker reports that it is not configured. Both
+> fail gracefully; neither crashes.
 
 ---
 
 ## Screenshots
+
+Upstream screenshots (the fork UI keeps the same screens, plus the new
+Browser, Memory, Goals, Jobs, Tasks, Workspace, Voice and Privilege
+screens):
 
 <table align="center">
   <tr>
@@ -60,19 +56,206 @@
 
 ---
 
-## What is OpenClaw?
+## What is OpenClaw-Termux Pro?
 
-OpenClaw brings the [OpenClaw](https://github.com/openclaw/openclaw) AI gateway to Android. It sets up a full Ubuntu environment via proot, installs Node.js and OpenClaw, and provides a native Flutter UI to manage everything - no root required.
+OpenClaw-Termux Pro brings the [OpenClaw](https://github.com/openclaw/openclaw)
+AI gateway to Android. It sets up a full Ubuntu environment via proot,
+installs Node.js and OpenClaw, and provides a native Flutter UI to
+manage everything - no root required. On top of the upstream
+foundation, the fork adds a full browser the agent can drive, personal
+systems like persistent memory and scheduled jobs, and opt-in
+device-level access (Shizuku, root, accessibility, notifications).
 
-### Two Ways to Use
+### Two ways to use
 
-| | **Flutter App** (Standalone) | **Termux CLI** |
+| | **Termux CLI** (main method) | **Flutter App** (extra method) |
 |---|---|---|
-| Install | Build APK or download release | `npm install -g openclaw-termux` |
-| Setup | Tap "Begin Setup" | `openclawx setup` |
-| Gateway | Tap "Start Gateway" | `openclawx start` |
-| Terminal | Built-in terminal emulator | Termux shell |
-| Dashboard | Built-in WebView | Browser at `localhost:18789` |
+| Install | One-liner from GitHub (below) | Download the APK from Releases |
+| Setup | `openclawx setup` | Tap "Begin Setup" |
+| Gateway | `openclawx start` | Tap "Start Gateway" |
+| Terminal | Termux shell / `openclawx shell` | Built-in terminal emulator |
+| Dashboard | Browser at the token URL | Built-in WebView |
+| Browser control, node capabilities, privilege paths | No (app-only) | Yes |
+
+See [docs/CAPABILITIES-MATRIX.md](docs/CAPABILITIES-MATRIX.md) for the
+full capability-by-capability split.
+
+---
+
+## What is new in the fork
+
+- **Browser control** - a full in-app browser (multi-tab, domain
+  verification, encrypted credential vault, downloads) with an agent
+  that browses in steps under approval gating. No auto-payments,
+  ever. Screenshots via a native PixelCopy channel (unverified until
+  a device pass). The `canvas.*` node commands now work for real;
+  upstream left them as a NOT_IMPLEMENTED stub.
+- **Muse-like capabilities** - persistent memory, goals tracking,
+  scheduled jobs (Workmanager), long multi-step tasks, a Markdown
+  workspace, voice input + TTS, and an agent-facing connectors
+  framework (web search + GitHub). English + Bangla UI. All data
+  stays on-device.
+- **Privilege paths** - opt-in, default-off device-level access:
+  Shizuku, root, ADB status, accessibility automation, notification
+  listener + rules, all-files access, app control, clipboard, share
+  intake. Every privileged command passes a danger gate (blocklist +
+  approval; no handler means deny).
+- **Security fixes from the fork audit** - the headline one: snapshot
+  exports no longer leak the gateway auth token or provider API keys
+  (they did upstream, despite comments claiming otherwise). Plus:
+  token redacted from notifications and stored logs, rootfs
+  path-traversal guard, Zip-Slip guards in tar extraction, SSH
+  validation, recording duration caps. Full list in
+  [docs/AUDIT.md](docs/AUDIT.md), section 9.
+- **Fork Termux installer** - `install-termux.sh` installs from the
+  fork GitHub repo (clone + local install), never from upstream npm.
+- **Fork identity** - app name OpenClaw-Termux Pro, version 1.0.0
+  (semver), application ID `com.openclawtermuxpro.app` (coexists with
+  upstream on one device), update checker pointed at the fork repo.
+
+The complete feature list is in
+[docs/FEATURES.md](docs/FEATURES.md).
+
+---
+
+## Important warnings
+
+> **Storage permission** - This app does **NOT** need full storage
+> access to function. If prompted, **deny** the storage permission
+> unless you specifically need proot to access `/sdcard`. Granting
+> `MANAGE_EXTERNAL_STORAGE` allows the proot environment to read and
+> modify **all files** on your device including photos, downloads, and
+> documents. Previous upstream versions requested this permission
+> automatically on launch, which could lead to unintended data loss
+> (see [#67](https://github.com/mithun50/openclaw-termux/issues/67),
+> [#63](https://github.com/mithun50/openclaw-termux/issues/63)). This
+> has been fixed - storage access is now opt-in from Settings only.
+
+> **Battery optimization** - Disable battery optimization for the app
+> (and for Termux, if you use the CLI path) in Android Settings to
+> prevent Android from killing the gateway process in the background.
+> Without this, the gateway may crash silently after a few minutes.
+
+> **First launch** - The initial setup downloads ~500MB (Ubuntu rootfs
+> + Node.js). Ensure you have a stable internet connection and
+> sufficient storage before starting.
+
+> **Rooting is optional** - Shizuku covers most of what the agent
+> needs without root. If you do root your OnePlus 10R 5G, read
+> [docs/ROOTING-ONEPLUS-10R.md](docs/ROOTING-ONEPLUS-10R.md) first:
+> unlocking the bootloader wipes all data.
+
+---
+
+## Quick Start
+
+### Method 1 - Termux from GitHub (main)
+
+Prerequisites: Termux from [F-Droid](https://f-droid.org/packages/com.termux/)
+(NOT the Play Store version), `termux-setup-storage` if the gateway
+needs `/sdcard`, battery optimisation **Unrestricted** for Termux.
+
+```bash
+REPO_URL=https://github.com/YOUR-GITHUB-USER/openclaw-termux-pro \
+  curl -fsSL https://raw.githubusercontent.com/YOUR-GITHUB-USER/openclaw-termux-pro/main/install-termux.sh | bash
+```
+
+(Replace `YOUR-GITHUB-USER` with the fork owner's GitHub username.
+The git-clone alternative: clone the repo, `cd` into it, run
+`bash install-termux.sh`.)
+
+Then:
+
+```bash
+openclawx setup     # installs proot + Ubuntu + Node.js + OpenClaw
+openclawx onboard   # configure API keys (pick Loopback 127.0.0.1)
+openclawx start     # start the gateway
+openclawx status    # verify
+```
+
+Open the dashboard in your browser at the token URL printed by the
+gateway. Full steps, everyday commands and Termux troubleshooting are
+in [docs/USER-GUIDE.md](docs/USER-GUIDE.md) (English + Bangla).
+
+Do NOT install with `npm install -g openclaw-termux`: that installs
+upstream, not this fork. The fork is not published to npm; it is
+installed from its GitHub repo. Upstream's `install.sh` is kept in
+this tree untouched for reference - it installs upstream from npm.
+
+### Method 2 - Ready-made APK (extra)
+
+1. Download the APK from the fork repo's
+   [Releases](https://github.com/YOUR-GITHUB-USER/openclaw-termux-pro/releases)
+   page (`-arm64-v8a` for most modern phones, `-universal` if unsure).
+2. Install the APK on your Android device.
+3. Open the app and tap **Begin Setup**.
+4. After setup completes, optionally install **Go** or **Homebrew**
+   from the package cards.
+5. Configure your API keys in **Onboarding**.
+6. Tap **Start Gateway** on the dashboard.
+
+Or build from source (see [docs/BUILD-GUIDE.md](docs/BUILD-GUIDE.md)):
+
+```bash
+git clone https://github.com/YOUR-GITHUB-USER/openclaw-termux-pro.git
+cd openclaw-termux-pro
+bash scripts/fetch-proot-binaries.sh   # required: jniLibs are gitignored
+cd flutter_app
+flutter build apk --release
+```
+
+---
+
+## Publish the fork on GitHub
+
+REQUIRED MANUAL STEP. The Muse GitHub App token cannot create repos
+(403 "Resource not accessible by integration"), so the fork owner
+publishes it himself:
+
+1. Create an **empty** repo on github.com named
+   `openclaw-termux-pro` (no README, no .gitignore, no license).
+   Public if you want the one-liner installer to work for anyone;
+   private needs a token for raw downloads (both are documented in
+   [docs/BUILD-GUIDE.md](docs/BUILD-GUIDE.md)).
+2. Extract the source zip, then:
+
+```bash
+cd openclaw-termux-pro
+git init
+git add .
+git commit -m "OpenClaw-Termux Pro v1.0.0 (fork of mithun50/openclaw-termux)"
+git branch -M main
+git remote add origin https://github.com/YOUR-GITHUB-USER/openclaw-termux-pro.git
+git push -u origin main
+```
+
+(If your local copy's `origin` still points at upstream, use
+`git remote set-url origin <fork-url>` instead of adding a second
+remote.)
+
+3. Replace `YOUR-GITHUB-USER` with your real username in
+   `flutter_app/lib/constants.dart`,
+   `flutter_app/lib/screens/settings_screen.dart`, `package.json`
+   and `install-termux.sh`, then commit and push.
+4. Publish a release: bump the version in `package.json`,
+   `flutter_app/pubspec.yaml` and `flutter_app/lib/constants.dart`,
+   add a CHANGELOG section, push, then `git tag v1.0.0 && git push
+   origin v1.0.0`. The Actions workflow builds the APKs + AAB and
+   attaches them to the Release.
+
+Full detail (signing, private-repo tokens, CI) is in
+[docs/BUILD-GUIDE.md](docs/BUILD-GUIDE.md).
+
+---
+
+## Requirements
+
+| Requirement | Details |
+|-------------|---------|
+| **Android** | 10 or higher (API 29) |
+| **Storage** | ~500MB for Ubuntu + Node.js + OpenClaw |
+| **Architectures** | arm64-v8a, armeabi-v7a, x86_64 |
+| **Termux** (CLI only) | From [F-Droid](https://f-droid.org/packages/com.termux/) (NOT Play Store) |
 
 ---
 
@@ -88,16 +271,17 @@ OpenClaw brings the [OpenClaw](https://github.com/openclaw/openclaw) AI gateway 
 - **Node Device Capabilities** - 9 capabilities (21 commands) exposed to AI via WebSocket node protocol
 - **Token URL Display** - Captures auth token from onboarding, shows it with a copy button
 - **Web Dashboard** - Embedded WebView loads the dashboard with authentication token
-- **View Logs** - Real-time gateway log viewer with search/filter
+- **View Logs** - Real-time gateway log viewer with search/filter (tokens redacted)
 - **Onboarding** - Configure API keys and binding directly in-app
 - **Optional Packages** - Install Go (Golang), Homebrew, and OpenSSH as optional dev tools
-- **Settings** - Auto-start, battery optimization, system info, package status, re-run setup
+- **Settings** - Auto-start, battery optimization, system info, package status, re-run setup, privilege paths
 - **Foreground Service** - Keeps the gateway alive in the background with uptime tracking
 - **Setup Notifications** - Progress bar notifications during environment setup
+- **Browser Control** - Full browser + agent browsing with approval gating (fork)
+- **Memory, Goals, Jobs, Tasks, Workspace, Voice** - On-device personal systems, EN + BN (fork)
+- **Privilege Paths** - Shizuku, root, ADB, accessibility, notifications, all-files, app control (fork)
 
 ### Optional Packages
-
-After the initial setup completes, you can optionally install development tools directly from the app:
 
 | Package | Install Method | Size |
 |---------|---------------|------|
@@ -105,19 +289,19 @@ After the initial setup completes, you can optionally install development tools 
 | **Homebrew** | Official installer (with root workaround) | ~500 MB |
 | **OpenSSH** | `apt install openssh-server` | ~10 MB |
 
-These are accessible from:
-- **Setup Wizard** - Package cards appear after setup completes
-- **Dashboard** - "Packages" card in Quick Actions
-- **Settings** - Shows installation status under System Info
+Accessible from the setup wizard package cards, the dashboard
+"Packages" card, or Settings > System Info.
 
 ### Node Device Capabilities
 
-The Flutter app connects to the gateway as a **node**, exposing Android hardware to the AI. Permissions are requested proactively when the node is enabled.
+The Flutter app connects to the gateway as a **node**, exposing
+Android hardware to the AI. Permissions are requested proactively
+when the node is enabled.
 
 | Capability | Commands | Permission |
 |------------|----------|------------|
 | **Camera** | `camera.snap`, `camera.clip`, `camera.list` | Camera |
-| **Canvas** | `canvas.navigate`, `canvas.eval`, `canvas.snapshot` | None (not implemented) |
+| **Canvas** | `canvas.navigate`, `canvas.eval`, `canvas.snapshot` | None (WebView; implemented in the fork) |
 | **Flash** | `flash.on`, `flash.off`, `flash.toggle`, `flash.status` | Camera (torch) |
 | **Location** | `location.get` | Location |
 | **Screen** | `screen.record` | MediaProjection consent |
@@ -126,7 +310,8 @@ The Flutter app connects to the gateway as a **node**, exposing Android hardware
 | **Battery** | `battery.status` | None |
 | **Serial** | `serial.list`, `serial.connect`, `serial.disconnect`, `serial.write`, `serial.read` | USB device consent |
 
-That is **9 capabilities / 21 commands**. Before each gateway start the app patches `openclaw.json` with:
+That is **9 capabilities / 21 commands**. Before each gateway start
+the app patches `openclaw.json` with:
 
 ```json5
 {
@@ -138,8 +323,6 @@ That is **9 capabilities / 21 commands**. Before each gateway start the app patc
   }
 }
 ```
-
-> **Note:** versions up to v1.8.7 wrote `gateway.nodes.allowCommands` / `denyCommands`, which OpenClaw does not read - so classified commands like `camera.snap` and `screen.record` were never actually authorised. Fixed in v2026.9.14 ([#81](https://github.com/mithun50/openclaw-termux/issues/81), [#95](https://github.com/mithun50/openclaw-termux/issues/95)).
 
 #### Using a capability from the AI
 
@@ -153,70 +336,16 @@ openclawx nodes list                 # should list the Android device
 openclawx nodes describe --node <id> # shows effective invoke commands
 ```
 
-Camera, screen, sensor, flash and location commands need the app in the foreground - the app is brought forward automatically when a request arrives, so keep the screen unlocked.
+Camera, screen, sensor, flash and location commands need the app in
+the foreground - the app is brought forward automatically when a
+request arrives, so keep the screen unlocked. Camera clips and screen
+recordings are capped at 60 seconds.
 
 ### Termux CLI
 - **One-Command Setup** - Installs proot-distro, Ubuntu, Node.js 22, and OpenClaw
 - **Bionic Bypass** - Fixes `os.networkInterfaces()` crash on Android's Bionic libc
 - **Smart Loading** - Shows spinner until the gateway is ready
 - **Pass-through Commands** - Run any OpenClaw command via `openclawx`
-
----
-
-## Important Warnings
-
-> **Storage Permission** - This app does **NOT** need full storage access to function. If prompted, **deny** the storage permission unless you specifically need proot to access `/sdcard`. Granting `MANAGE_EXTERNAL_STORAGE` allows the proot environment to read and modify **all files** on your device including photos, downloads, and documents. Previous versions requested this permission automatically on launch, which could lead to unintended data loss (see [#67](https://github.com/mithun50/openclaw-termux/issues/67), [#63](https://github.com/mithun50/openclaw-termux/issues/63)). This has been fixed - storage access is now opt-in from Settings only.
-
-> **Battery Optimization** - Disable battery optimization for the app in Android Settings to prevent Android from killing the gateway process in the background. Without this, the gateway may crash silently after a few minutes.
-
-> **First Launch** - The initial setup downloads ~500MB (Ubuntu rootfs + Node.js). Ensure you have a stable internet connection and sufficient storage before starting.
-
----
-
-## Quick Start
-
-### Flutter App (Recommended)
-
-1. Download the latest APK from [Releases](https://github.com/mithun50/openclaw-termux/releases)
-2. Install the APK on your Android device
-3. Open the app and tap **Begin Setup**
-4. After setup completes, optionally install **Go** or **Homebrew** from the package cards
-5. Configure your API keys in **Onboarding**
-6. Tap **Start Gateway** on the dashboard
-
-Or build from source:
-
-```bash
-git clone https://github.com/mithun50/openclaw-termux.git
-cd openclaw-termux/flutter_app
-flutter build apk --release
-```
-
-### Termux CLI
-
-#### One-liner (recommended)
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/mithun50/openclaw-termux/main/install.sh | bash
-```
-
-#### Or via npm
-
-```bash
-npm install -g openclaw-termux
-openclawx setup
-```
-
----
-
-## Requirements
-
-| Requirement | Details |
-|-------------|---------|
-| **Android** | 10 or higher (API 29) |
-| **Storage** | ~500MB for Ubuntu + Node.js + OpenClaw |
-| **Architectures** | arm64-v8a, armeabi-v7a, x86_64 |
-| **Termux** (CLI only) | From [F-Droid](https://f-droid.org/packages/com.termux/) (NOT Play Store) |
 
 ---
 
@@ -245,7 +374,9 @@ openclawx gateway --verbose
 
 ### Optional X/Twitter Workflows With TweetClaw
 
-OpenClaw-Termux can install regular OpenClaw plugins inside the Android Ubuntu runtime. For X/Twitter automation, install TweetClaw after setup:
+OpenClaw-Termux Pro can install regular OpenClaw plugins inside the
+Android Ubuntu runtime. For X/Twitter automation, install TweetClaw
+after setup:
 
 ```bash
 openclawx plugins install @xquik/tweetclaw
@@ -253,7 +384,9 @@ openclawx plugins inspect tweetclaw --runtime
 openclawx skills info tweetclaw
 ```
 
-Use it for scrape tweets, search tweets, search tweet replies, follower export, user lookup, media workflows, direct messages, monitors, webhooks, giveaway draws, and reviewed post or reply workflows. See [TweetClaw Mobile X/Twitter Workflows](docs/tweetclaw-mobile-workflows.md) for Android credential handling, `tools.alsoAllow`, approval boundaries, and battery optimization notes.
+See [TweetClaw Mobile X/Twitter Workflows](docs/tweetclaw-mobile-workflows.md)
+for Android credential handling, `tools.alsoAllow`, approval
+boundaries, and battery optimization notes.
 
 ---
 
@@ -266,6 +399,11 @@ Use it for scrape tweets, search tweets, search tweet replies, follower export, 
 │  │ Terminal │ │ Gateway  │ │ Web Dashboard│       │
 │  │ Emulator │ │ Controls │ │   (WebView)  │       │
 │  └─────┬────┘ └─────┬────┘ └──────┬───────┘       │
+│  ┌──────────┐ ┌──────────┐ ┌──────────────┐       │
+│  │ Browser  │ │ Memory / │ │  Privilege   │       │
+│  │ + Agent  │ │ Goals /  │ │  Paths       │       │
+│  │          │ │ Jobs ... │ │  (Shizuku..) │       │
+│  └─────┬────┘ └─────┬────┘ └──────┬───────┘       │
 │        │            │             │               │
 │  ┌─────┴────────────┴─────────────┴─────────────┐ │
 │  │           Native Bridge (Kotlin)             │ │
@@ -274,7 +412,7 @@ Use it for scrape tweets, search tweets, search tweet replies, follower export, 
 │  ┌─────────────────┴────────────────────────────┐ │
 │  │         Node Provider (WebSocket)            │ │
 │  │  Camera · Flash · Location · Screen          │ │
-│  │  Sensor · Haptic · Canvas                    │ │
+│  │  Sensor · Haptic · Canvas · Battery · Serial │ │
 │  └─────────────────┬────────────────────────────┘ │
 └────────────────────┼──────────────────────────────┘
                      │
@@ -285,78 +423,58 @@ Use it for scrape tweets, search tweets, search tweet replies, follower export, 
 │  │   ┌─────────────────────────────────────┐  │   │
 │  │   │  OpenClaw AI Gateway                │  │   │
 │  │   │  http://localhost:18789             │  │   │
-│  │   │  ← Node WS: 21 device commands      │  │   │
+│  │   │  <- Node WS: 21 device commands     │  │   │
 │  │   └─────────────────────────────────────┘  │   │
 │  │   Optional: Go, Homebrew                   │   │
 │  └────────────────────────────────────────────┘   │
 └───────────────────────────────────────────────────┘
 ```
 
-### Flutter App Structure
+---
+
+## Structure
+
+One line per directory; the full map (every file) is in
+[docs/STRUCTURE.md](docs/STRUCTURE.md).
 
 ```
-flutter_app/lib/
-├── main.dart                  # App entry point
-├── constants.dart             # App constants, URLs, author info
-├── models/
-│   ├── gateway_state.dart     # Gateway status, logs, token URL
-│   ├── node_state.dart        # Node connection status
-│   ├── node_frame.dart        # WebSocket frame model (req/res/event)
-│   ├── setup_state.dart       # Setup wizard progress
-│   ├── optional_package.dart  # Optional package metadata (Go, Homebrew)
-│   └── ai_provider.dart       # AI provider data model (9 providers)
-├── providers/
-│   ├── gateway_provider.dart  # Gateway state management
-│   ├── node_provider.dart     # Node capabilities + permission management
-│   └── setup_provider.dart    # Setup state management
-├── screens/
-│   ├── splash_screen.dart     # Launch screen with routing
-│   ├── setup_wizard_screen.dart    # First-time setup + optional packages
-│   ├── onboarding_screen.dart      # API key configuration terminal
-│   ├── dashboard_screen.dart       # Main dashboard with quick actions
-│   ├── terminal_screen.dart        # Full terminal emulator
-│   ├── configure_screen.dart       # openclaw configure terminal
-│   ├── web_dashboard_screen.dart   # WebView for OpenClaw dashboard
-│   ├── node_screen.dart             # Node capabilities + pairing
-│   ├── providers_screen.dart       # AI provider list
-│   ├── provider_detail_screen.dart # API key + model configuration
-│   ├── ssh_screen.dart             # SSH server management
-│   ├── packages_screen.dart        # Optional package manager
-│   ├── package_install_screen.dart # Terminal-based package installer
-│   ├── logs_screen.dart            # Gateway log viewer
-│   └── settings_screen.dart        # App settings and about
-├── services/
-│   ├── native_bridge.dart     # Kotlin platform channel bridge
-│   ├── gateway_config.dart    # Resolves gateway.port and dashboard URLs
-│   ├── gateway_service.dart   # Gateway lifecycle, health checks, config patching
-│   ├── node_service.dart      # Node WebSocket connection + invoke handling
-│   ├── node_ws_service.dart   # Raw WebSocket transport
-│   ├── node_identity_service.dart # Device identity + crypto signing
-│   ├── terminal_service.dart  # proot shell configuration
-│   ├── bootstrap_service.dart # Environment setup orchestration
-│   ├── package_service.dart   # Optional package status checking
-│   ├── preferences_service.dart # Persistent settings (token URL, etc.)
-│   ├── provider_config_service.dart # AI provider config read/write
-│   ├── ssh_service.dart       # SSH server management via native bridge
-│   ├── update_service.dart    # GitHub release update check
-│   ├── screenshot_service.dart # Screenshot capture helper
-│   └── capabilities/
-│       ├── capability_handler.dart   # Base class with permission handling
-│       ├── battery_capability.dart   # Battery level/charge state
-│       ├── camera_capability.dart    # Photo/video capture
-│       ├── canvas_capability.dart    # WebView stub (NOT_IMPLEMENTED)
-│       ├── flash_capability.dart     # Torch on/off/toggle
-│       ├── location_capability.dart  # GPS with timeout + fallback
-│       ├── screen_capability.dart    # Screen recording via MediaProjection
-│       ├── sensor_capability.dart    # Accelerometer, gyroscope, etc.
-│       ├── serial_capability.dart    # USB serial read/write
-│       └── vibration_capability.dart # Haptic feedback
-└── widgets/
-    ├── gateway_controls.dart  # Start/stop, URL display, copy button
-    ├── node_controls.dart     # Node enable/disable, status badge
-    ├── terminal_toolbar.dart  # Extra keys (Tab, Ctrl, Esc, arrows)
-    ├── status_card.dart       # Reusable status card
-    └── progress_step.dart     # Setup wizard step indicator
+openclaw-termux-pro/
+├── .github/workflows/   # flutter-build.yml (APK/AAB + Release on v*), npm-publish.yml (neutralized)
+├── assets/              # README screenshots + app icon (upstream)
+├── bin/                 # openclawx CLI entry point
+├── docs/                # All documentation (features, guides, audit, matrix, sources)
+├── flutter_app/         # The Android app
+│   ├── android/         # Gradle config, manifest, Kotlin native layer, resources
+│   ├── assets/          # Bundled assets (bionic bypass, resolv.conf, fonts, icon)
+│   ├── lib/             # Dart source (109 files)
+│   │   ├── l10n/        # English + Bangla strings
+│   │   ├── models/      # Data models (gateway, node, browser, memory, goals, jobs, tasks, docs)
+│   │   ├── providers/   # State (setup, gateway, node, browser, memory, goals, jobs, tasks, workspace, voice, privilege)
+│   │   ├── screens/     # 23 screens (incl. browser, memory, goals, jobs, tasks, workspace, voice, privilege)
+│   │   ├── services/    # Business logic
+│   │   │   ├── accessibility/  # UI automation facade
+│   │   │   ├── browser_control/ # Browser engine, tabs, domain verifier, vault, agent
+│   │   │   ├── capabilities/    # Node capability handlers (9 capabilities)
+│   │   │   ├── connectors/      # Web search + GitHub connectors
+│   │   │   ├── goals/           # Goals service
+│   │   │   ├── memory/          # Memory service + database
+│   │   │   ├── notifications/   # Notification listener + rules
+│   │   │   ├── privilege/       # Danger gate, Shizuku/root/ADB, app control, clipboard, share
+│   │   │   ├── scheduler/       # Scheduled jobs + Workmanager dispatcher
+│   │   │   ├── storage/         # Safe all-files storage
+│   │   │   ├── tasks/           # Long-task service
+│   │   │   ├── voice/           # Speech + TTS
+│   │   │   └── workspace/       # Workspace docs service
+│   │   └── widgets/     # Reusable widgets
+│   └── test/            # 25 test files (502 tests)
+├── lib/                 # Termux CLI (index, installer, bionic bypass, postinstall, tests)
+├── scripts/             # fetch-proot-binaries.sh, build-apk.sh
+├── install-termux.sh    # Fork Termux installer (from GitHub)
+├── install.sh           # Upstream installer (installs upstream from npm; kept untouched)
+├── package.json         # Node package (name stays openclaw-termux; version 1.0.0)
+├── AGENTS.md            # Contributor/agent guide + fork notes
+├── CHANGELOG.md         # Release history
+└── LICENSE              # MIT (upstream, kept)
 ```
 
 ---
@@ -389,8 +507,6 @@ Restart the gateway afterwards. The app reads `gateway.port` on every start and 
 
 Upstream precedence is `--port` > `OPENCLAW_GATEWAY_PORT` > `gateway.port` > `18789`.
 
-> Versions up to v1.8.7 hard-coded 18789 in the app even when the config said otherwise, so a custom port left the app probing the wrong address ([#124](https://github.com/mithun50/openclaw-termux/issues/124)). Fixed in v2026.9.14.
-
 ### SSH Remote Access
 
 SSH lets you reach the Ubuntu proot environment from a computer on the same network. The server runs **inside proot**, so you get the same root shell the gateway uses.
@@ -399,7 +515,7 @@ SSH lets you reach the Ubuntu proot environment from a computer on the same netw
 
 1. Install OpenSSH: **Settings > Packages > OpenSSH** (or `openclawx shell` then `apt install -y openssh-server`).
 2. Open the **SSH** screen in the app.
-3. Tap **Set Root Password** and choose a strong password. **This step is mandatory** - the server refuses to start without it.
+3. Tap **Set Root Password** and choose a strong password (at least 8 characters). **This step is mandatory** - the server refuses to start without it.
 4. Tap **Start SSH**. The screen then shows the exact `ssh` command to run, with a copy button.
 5. From your computer, run the command shown, for example:
 
@@ -415,18 +531,9 @@ ssh root@192.168.1.42 -p 8022
 | User | `root` | proot fakes root; there is no other account |
 | `PermitRootLogin` | `yes` | Required, since root is the only user |
 | `PermitEmptyPasswords` | `no` | Prevents a passwordless root shell |
-| `ListenAddress` | `0.0.0.0` | Binds all interfaces so it survives VPN/Wi-Fi changes ([#61](https://github.com/mithun50/openclaw-termux/issues/61)) |
+| `ListenAddress` | `0.0.0.0` | Binds all interfaces so it survives VPN/Wi-Fi changes |
 
-> **Security:** because `ListenAddress` is `0.0.0.0`, anyone on your Wi-Fi can reach port 8022. Your root password is the only thing protecting the device - use a strong one, and stop the SSH server when you are done. On untrusted networks (cafés, hotels, offices) leave it off.
-
-Since v2026.9.14 the server performs a pre-flight check and refuses to start when root has no password hash in `/etc/shadow`, instead of exposing an open port ([#107](https://github.com/mithun50/openclaw-termux/issues/107)).
-
-**Troubleshooting:**
-
-- *"Set a root password before starting SSH"* in the notification - do step 3 above.
-- *Connection refused* - the server is not running, or you used port 22 instead of 8022.
-- *IP not reachable* - the app lists every device IP; use the one on the same subnet as your computer.
-- *Permission denied* - the password was not set, or you are connecting as a user other than `root`.
+> **Security:** because `ListenAddress` is `0.0.0.0`, anyone on your Wi-Fi can reach port 8022. Your root password is the only thing protecting the device - use a strong one, and stop the SSH server when you are done. On untrusted networks (cafes, hotels, offices) leave it off.
 
 ### Local Models with Ollama
 
@@ -444,26 +551,7 @@ Then in the app: **Providers > Ollama**, leave the API key blank, and set the ba
 http://192.168.1.10:11434
 ```
 
-The app writes this to `openclaw.json`:
-
-```json5
-{
-  models: {
-    providers: {
-      ollama: {
-        apiKey: "ollama-local",
-        baseUrl: "http://192.168.1.10:11434",  // no /v1
-        api: "ollama",
-        timeoutSeconds: 300,
-        models: [{ id: "qwen3:8b", name: "qwen3:8b" }]
-      }
-    }
-  },
-  agents: { defaults: { model: { primary: "ollama/qwen3:8b" } } }
-}
-```
-
-> **Do not add `/v1`.** OpenClaw talks to Ollama's native `/api/chat` endpoint. The `/v1` OpenAI-compatible path breaks tool calling and models emit raw tool-call JSON as text. The app strips a trailing `/v1` for you. See [#117](https://github.com/mithun50/openclaw-termux/issues/117).
+> **Do not add `/v1`.** OpenClaw talks to Ollama's native `/api/chat` endpoint. The `/v1` OpenAI-compatible path breaks tool calling and models emit raw tool-call JSON as text. The app strips a trailing `/v1` for you.
 
 Ollama Cloud works too - use `https://ollama.com` as the base URL with a real API key.
 
@@ -493,22 +581,14 @@ The Flutter app automatically loads the dashboard with your auth token via the b
 
 ## Troubleshooting
 
-### Files deleted or missing after using the app
-
-Versions before v1.8.4 automatically requested full storage access (`MANAGE_EXTERNAL_STORAGE`) on launch. Combined with symlinks inside the proot rootfs pointing to `/sdcard`, cleanup operations could follow those symlinks and delete real user files. **This has been fixed** - storage permission is no longer auto-requested, symlinks are not followed during deletion, and a path boundary check prevents any deletion outside the app's private directory. If you were affected, see [#67](https://github.com/mithun50/openclaw-termux/issues/67).
-
-To revoke storage permission: Android Settings > Apps > OpenClaw > Permissions > Files and media > Don't allow.
+Short version; the full troubleshooting (Termux + app) and FAQ are in
+[docs/USER-GUIDE.md](docs/USER-GUIDE.md).
 
 ### Gateway won't start
 
 ```bash
-# Check status
 openclawx status
-
-# Re-run setup if needed
 openclawx setup
-
-# Make sure onboarding is complete
 openclawx onboard
 ```
 
@@ -522,7 +602,7 @@ openclawx setup
 
 ### Process killed in background
 
-Disable battery optimization for the app in Android settings.
+Disable battery optimization for the app (or for Termux) in Android settings.
 
 ### Permission denied
 
@@ -530,73 +610,51 @@ Disable battery optimization for the app in Android settings.
 termux-setup-storage
 ```
 
+### Files deleted or missing after using the app
+
+Upstream versions before v1.8.4 automatically requested full storage access and could follow symlinks into `/sdcard` during cleanup. **This has been fixed** - storage permission is no longer auto-requested, symlinks are not followed during deletion, and a path boundary check prevents any deletion outside the app's private directory. If you were affected upstream, see [#67](https://github.com/mithun50/openclaw-termux/issues/67).
+
+To revoke storage permission: Android Settings > Apps > OpenClaw-Termux Pro > Permissions > Files and media > Don't allow.
+
 ---
 
-## Manual Setup
+## Honest limits (v1.0.0)
 
-<details>
-<summary>Click to expand manual installation steps</summary>
+- No APK was built in the fork sandbox (Gradle/JVM TCP is blocked there); the first real APK comes from the GitHub Actions workflow.
+- No device test, no live LLM call during fork development.
+- The Kotlin native layer (privilege channels, Shizuku, accessibility, notification listener, share intake, WebView screenshot, the new guards) has never been compiled; the first compile is the CI build.
+- Browser screenshots are unverified until a device pass (the agent falls back to a DOM snapshot).
+- Gateway-command jobs queue but do not execute against the live gateway.
+- Connectors are agent-facing with no dedicated UI screen.
+- Long tasks pause when the app closes (they resume, they do not run in the background).
+- Remote node connections use cleartext `ws://` with no wss option.
+- Downloaded binaries are trusted on HTTPS alone (no SHA-256 verification).
+- Release builds without signing secrets fall back to the debug keystore.
+- Bangla UI strings are not native-speaker reviewed.
 
-### 1. Install proot-distro and Ubuntu
+The full list, with the device-pass checklist, is in
+[docs/CAPABILITIES-MATRIX.md](docs/CAPABILITIES-MATRIX.md).
 
-```bash
-pkg update && pkg install -y proot-distro
-proot-distro install ubuntu
-```
+---
 
-### 2. Setup Node.js in Ubuntu
+## Documentation
 
-```bash
-proot-distro login ubuntu
-apt update && apt install -y curl
-curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
-apt install -y nodejs
-npm install -g openclaw
-```
-
-### 3. Create Bionic Bypass
-
-```bash
-mkdir -p ~/.openclaw
-cat > ~/.openclaw/bionic-bypass.js << 'EOF'
-const os = require('os');
-const originalNetworkInterfaces = os.networkInterfaces;
-os.networkInterfaces = function() {
-  try {
-    const interfaces = originalNetworkInterfaces.call(os);
-    if (interfaces && Object.keys(interfaces).length > 0) {
-      return interfaces;
-    }
-  } catch (e) {}
-  return {
-    lo: [{
-      address: '127.0.0.1',
-      netmask: '255.0.0.0',
-      family: 'IPv4',
-      mac: '00:00:00:00:00:00',
-      internal: true,
-      cidr: '127.0.0.1/8'
-    }]
-  };
-};
-EOF
-```
-
-### 4. Add to bashrc
-
-```bash
-echo 'export NODE_OPTIONS="--require ~/.openclaw/bionic-bypass.js"' >> ~/.bashrc
-source ~/.bashrc
-```
-
-### 5. Run OpenClaw
-
-```bash
-openclaw onboarding  # Select "Loopback (127.0.0.1)"
-openclaw gateway --verbose
-```
-
-</details>
+| Doc | What it is |
+|-----|-----------|
+| [docs/USER-GUIDE.md](docs/USER-GUIDE.md) | Full user guide, English + Bangla |
+| [docs/FEATURES.md](docs/FEATURES.md) | Complete feature list |
+| [docs/BUILD-GUIDE.md](docs/BUILD-GUIDE.md) | Build from source, GitHub upload, releases, signing, CI |
+| [docs/CAPABILITIES-MATRIX.md](docs/CAPABILITIES-MATRIX.md) | Every capability x (Flutter app / Termux CLI) + device-pass list |
+| [docs/PRIVACY.md](docs/PRIVACY.md) | What stays on-device, what leaves it, where credentials live |
+| [docs/STRUCTURE.md](docs/STRUCTURE.md) | Full project-tree map |
+| [docs/SOURCES.md](docs/SOURCES.md) | Attribution for every sourced item |
+| [docs/AUDIT.md](docs/AUDIT.md) | Codebase audit + integrator resolutions |
+| [docs/ROOTING-ONEPLUS-10R.md](docs/ROOTING-ONEPLUS-10R.md) | Rooting guidance for the OnePlus 10R 5G |
+| [docs/MASTER-PROMPT.md](docs/MASTER-PROMPT.md) | Reusable prompt for rebuilding/extending this fork |
+| [docs/tweetclaw-mobile-workflows.md](docs/tweetclaw-mobile-workflows.md) | TweetClaw X/Twitter workflows (upstream) |
+| [docs/handoff-browser-control.md](docs/handoff-browser-control.md) | Browser workstream build record |
+| [docs/handoff-muse-like.md](docs/handoff-muse-like.md) | Muse-like workstream build record |
+| [docs/handoff-privilege.md](docs/handoff-privilege.md) | Privilege workstream build record |
 
 ---
 
@@ -610,28 +668,18 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
+Read [AGENTS.md](AGENTS.md) first: it has the house rules (no em/en dashes, no credential logging, version sync, verify with `flutter analyze` + `flutter test` + `npm test` + `npx eslint .`).
+
 ---
 
-## Author
+## Attribution
 
-**Mithun Gowda B**
+**Upstream author:** Mithun Gowda B - GitHub: [@mithun50](https://github.com/mithun50) - Email: [mithungowda.b7411@gmail.com](mailto:mithungowda.b7411@gmail.com) - Upstream repo: [mithun50/openclaw-termux](https://github.com/mithun50/openclaw-termux) - Upstream OpenClaw: [openclaw/openclaw](https://github.com/openclaw/openclaw)
 
-- GitHub: [@mithun50](https://github.com/mithun50)
-- Email: [mithungowda.b7411@gmail.com](mailto:mithungowda.b7411@gmail.com)
-- Issues: [openclaw-termux/issues](https://github.com/mithun50/openclaw-termux/issues)
+**Fork:** OpenClaw-Termux Pro v1.0.0. Fork repository, releases and issues live under the fork owner's GitHub account (placeholder `YOUR-GITHUB-USER` until published).
 
 ---
 
 ## License
 
 MIT License - see [LICENSE](LICENSE) file for details.
-
----
-## ⭐ Star History
-
-[![Star History Chart](https://star-history.dera.page/svg?repos=mithun50/openclaw-termux&type=Date)](https://star-history.dera.page/#mithun50/openclaw-termux&Date)
-
-
-<p align="center">
-  Made with &#10084;&#65039; for the Android community by <a href="https://github.com/mithun50">Mithun Gowda B</a>
-</p>

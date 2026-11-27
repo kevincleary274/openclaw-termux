@@ -1,5 +1,55 @@
 # Changelog
 
+## v1.0.0 - OpenClaw-Termux Pro fork: browser control, Muse-like systems, privilege paths, security fixes
+
+Fork of mithun50/openclaw-termux at commit `5a4f3256b0d0ad6b8d6122ad16944bdb0d5d09cf` (Nov 12, 2026). Fork version scheme is semver from here on; upstream used date versions. App name OpenClaw-Termux Pro, application ID `com.openclawtermuxpro.app` (coexists with upstream on one device; namespace and Kotlin package path unchanged). GitHub URLs repointed to the fork repo placeholder `YOUR-GITHUB-USER/openclaw-termux-pro`.
+
+### Security
+
+- **Snapshot exports no longer leak credentials (P0, AUDIT.md)** - Both snapshot writers embedded the raw openclaw.json, which holds `gateway.auth.token` and every provider API key, and wrote it to `$sdcard/Download/` despite comments claiming credentials were excluded. A new `redactSnapshotConfig()` strips `gateway.auth.token`, `gateway.auth.password` and every `models.providers.*.apiKey` before embedding; non-secret config is kept. Covered by `test/snapshot_redaction_test.dart` (5 tests). Restoring a snapshot now means re-entering keys; the snapshot note says so.
+- **Dashboard token no longer shown in notifications (P1)** - The notification text was the full tokenised URL, visible on the lock screen. It now shows "Tap to open the dashboard"; the tap intent still opens the full URL.
+- **Rootfs path traversal guard (P1)** - `readRootfsFile` / `writeRootfsFile` now resolve through a canonical-path boundary check and refuse paths escaping the rootfs.
+- **Zip-Slip guard (P1)** - Both tar extraction loops reject entry names and hard-link targets containing `..` segments.
+- **Token redacted from stored logs (P2)** - Gateway stdout lines are stored with `#token=...` fragments redacted; token detection still runs on the raw line.
+- **SSH hardening (P2)** - Port validated (1..65535, error instead of passing an invalid port to sshd); root password now requires at least 8 characters.
+- **Recording duration caps (P2)** - `camera.clip` and `screen.record` capped at 60 seconds so a gateway cannot request an hours-long recording.
+
+### New Features
+
+- **Browser control** - Full in-app browser (multi-tab, domain verification, credential vault in secure storage, downloads to the app private directory) plus an agent that browses in steps with approval gating and no auto-payments, ever. Screenshots via a native PixelCopy channel (unverified until a device pass; falls back to a DOM snapshot). The canvas node capability is implemented for real (`canvas.navigate` / `canvas.eval` / `canvas.snapshot`); upstream was a NOT_IMPLEMENTED stub.
+- **Muse-like capabilities** - Persistent memory (sqflite, categories, search, JSON export/share), goals tracking (progress, milestones), scheduled jobs (Workmanager, one-off + periodic, 15-minute minimum), long tasks (multi-step, resumable), workspace docs (Markdown, templates, share sheet), voice (speech-to-text + TTS in English and Bangla), and an agent-facing connectors framework (DuckDuckGo web search + GitHub). UI strings in English + Bangla. Gateway-command jobs queue to a file and notify; they do not execute against the live gateway yet. Connectors have no UI screen in v1.0.0.
+- **Privilege paths** - Opt-in, default-off, reversible device-level access: Shizuku (uid 2000 commands), root detection + `su -c`, ADB status + pairing guides, accessibility UI automation (approval per action), notification listener + rules engine, all-files access with boundary/symlink guards, app control, clipboard, share intake. Every privileged command passes a danger gate (blocklist + approval; no handler means deny). See `docs/ROOTING-ONEPLUS-10R.md` for the OnePlus 10R rooting guide.
+- **Termux installer for the fork** - New `install-termux.sh`: installs from the fork GitHub repo (clone + local `npm install -g`), never from upstream npm. Takes the repo URL as an argument or `REPO_URL`; refuses to run with the placeholder still in place. Upstream `install.sh` kept untouched.
+
+### Bug Fixes
+
+- **Hard-coded 18789 fallbacks (P2)** - The node screen remote-gateway form now routes through `GatewayConfig.port` / `parsePort`.
+- **Terminal uname (P2)** - The PTY now reports the real device architecture via `NativeBridge.getArch()` instead of always aarch64.
+- **build-apk.sh (P2)** - Now checks the correct jniLibs path (`android/app/src/main/jniLibs/...`), so it no longer re-fetches binaries on every run.
+- **Haptic pattern (P3)** - Even indices are waits, odd indices vibrate, matching Android pattern semantics.
+- **Sensor message (P3)** - The fallback message no longer claims native integration is missing.
+- **Version comparison (P3)** - `UpdateService._isNewer` uses `int.tryParse`, so a non-numeric tag segment counts as 0 instead of throwing. The update checker also fails fast with a clear message while the fork repo URL is still the placeholder.
+- **Node screen** - Canvas tile corrected (now implemented); missing Battery tile added.
+
+### Maintenance
+
+- **Version sync** - 1.0.0 in `package.json`, `1.0.0+1` in `pubspec.yaml`, `1.0.0` in `constants.dart`. CLI banner shows the fork name; the `openclawx` command name is unchanged.
+- **CI** - Flutter pinned 3.44.8 to **3.50.0** (matches local verification). Workflow builds debug APK + release APKs (fat + per-ABI) + AAB, and creates a GitHub Release on version tags (`v*`) with the release APKs and AAB attached. Proot verification now also reports `libprootloader32.so`. npm-publish workflow neutralized (the fork is not published to npm).
+- **Dependencies** - Added `share_plus` 13.3.1 (share sheet for workspace/memory export). `flutter_secure_storage`, `sqflite`, `path`, `flutter_local_notifications`, `workmanager`, `flutter_tts`, `speech_to_text` added for the new systems.
+- **Docs** - Rewrote README for the fork; added FEATURES, BUILD-GUIDE, USER-GUIDE (English + Bangla), PRIVACY, MASTER-PROMPT, CAPABILITIES-MATRIX, STRUCTURE, SOURCES, AUDIT (with integrator resolutions), ROOTING-ONEPLUS-10R, and three workstream handoff docs.
+- **AGENTS.md** - Added a "Fork notes" section recording the deliberate deviations (application ID, fork URLs, semver scheme) and corrected the stale analyze info count (31 on Flutter 3.50, not 5).
+- **eslint** - `flutter_app/build/` added to the ignore list (generated unit-test assets were linted by mistake).
+
+### Verified
+
+`flutter analyze` 0 errors, 0 warnings, 31 infos (all pre-existing `deprecated_member_use` on Flutter 3.50; new code adds zero). `flutter test` 502/502 (52 baseline + 185 browser + 133 Muse-like + 127 privilege + 5 snapshot redaction). `npm test` 18/18, `eslint` clean. Both workflows parse (PyYAML). `install-termux.sh` passes `bash -n`.
+
+### Honest limits
+
+No APK built in the sandbox (Gradle/JVM TCP blocked); no device test; no live LLM call; Kotlin native layer (privilege channels, Shizuku, accessibility, notification listener, share intake, WebView screenshot) never compiled - first real compile is the CI build. Screenshots unverified until a device pass. Remote node connections still use cleartext `ws://` (no wss option). Downloaded binaries trusted on HTTPS alone (no SHA-256 verification). Release builds without signing secrets fall back to the debug keystore.
+
+---
+
 ## v2026.9.14 - PRoot Dependency Fix, Custom Ports, Node Command Policy, Ollama
 
 ### Setup was broken for new installs
