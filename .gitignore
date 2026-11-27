@@ -11,3 +11,6 @@ coverage/
 flutter_app/android/key.properties
 *.jks
 *.keystore
+
+# Integrator packaging output (zips + SHA256SUMS, built locally)
+dist/
