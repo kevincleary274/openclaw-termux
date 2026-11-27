@@ -1,7 +1,7 @@
 {
   "name": "openclaw-termux",
-  "version": "2026.10.20",
-  "description": "OpenClaw AI Gateway for Android Termux with Bionic Bypass",
+  "version": "1.0.0",
+  "description": "OpenClaw-Termux Pro: OpenClaw AI Gateway for Android (Flutter app + Termux CLI). Fork of mithun50/openclaw-termux.",
   "main": "lib/index.js",
   "type": "module",
   "bin": {
@@ -27,11 +27,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mithun50/openclaw-termux.git"
+    "url": "git+https://github.com/YOUR-GITHUB-USER/openclaw-termux-pro.git"
   },
-  "homepage": "https://github.com/mithun50/openclaw-termux#readme",
+  "homepage": "https://github.com/YOUR-GITHUB-USER/openclaw-termux-pro#readme",
   "bugs": {
-    "url": "https://github.com/mithun50/openclaw-termux/issues"
+    "url": "https://github.com/YOUR-GITHUB-USER/openclaw-termux-pro/issues"
   },
   "engines": {
     "node": ">=22.0.0"

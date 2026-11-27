@@ -1,16 +1,16 @@
 #!/bin/bash
-# Build the OpenClaw Flutter APK
+# Build the OpenClaw-Termux Pro Flutter APK
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_DIR="$SCRIPT_DIR/.."
 FLUTTER_DIR="$PROJECT_DIR/flutter_app"
 
-echo "=== OpenClaw APK Build ==="
+echo "=== OpenClaw-Termux Pro APK Build ==="
 echo ""
 
 # Step 1: Fetch proot binaries if not present
-if [ ! -f "$FLUTTER_DIR/android/app/jniLibs/arm64-v8a/libproot.so" ]; then
+if [ ! -f "$FLUTTER_DIR/android/app/src/main/jniLibs/arm64-v8a/libproot.so" ]; then
     echo "[1/3] Fetching PRoot binaries..."
     bash "$SCRIPT_DIR/fetch-proot-binaries.sh"
 else
