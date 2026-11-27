@@ -1,9 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import 'constants.dart';
 import 'providers/setup_provider.dart';
 import 'providers/gateway_provider.dart';
 import 'providers/node_provider.dart';
+import 'providers/browser_provider.dart';
+import 'providers/memory_provider.dart';
+import 'providers/goals_provider.dart';
+import 'providers/jobs_provider.dart';
+import 'providers/tasks_provider.dart';
+import 'providers/workspace_provider.dart';
+import 'providers/voice_provider.dart';
+import 'providers/privilege_provider.dart';
 import 'screens/splash_screen.dart';
 
 /// Centralized color palette for the entire app.
@@ -50,9 +59,21 @@ class OpenClawApp extends StatelessWidget {
             return nodeProvider;
           },
         ),
+        // Fork additions: browser control, Muse-like capabilities
+        // (memory, goals, jobs, tasks, workspace, voice) and privilege
+        // paths. Each provider self-initialises its service; none depends
+        // on the gateway providers above.
+        ChangeNotifierProvider(create: (_) => BrowserProvider()),
+        ChangeNotifierProvider(create: (_) => MemoryProvider()),
+        ChangeNotifierProvider(create: (_) => GoalsProvider()),
+        ChangeNotifierProvider(create: (_) => JobsProvider()),
+        ChangeNotifierProvider(create: (_) => TasksProvider()),
+        ChangeNotifierProvider(create: (_) => WorkspaceProvider()),
+        ChangeNotifierProvider(create: (_) => VoiceProvider()),
+        ChangeNotifierProvider(create: (_) => PrivilegeProvider()),
       ],
       child: MaterialApp(
-        title: 'OpenClaw',
+        title: AppConstants.appName,
         debugShowCheckedModeBanner: false,
         theme: _buildLightTheme(),
         darkTheme: _buildDarkTheme(),

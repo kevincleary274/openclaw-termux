@@ -19,7 +19,7 @@ if (flutterVersionCode == null) {
 
 def flutterVersionName = localProperties.getProperty("flutter.versionName")
 if (flutterVersionName == null) {
-    flutterVersionName = "1.5.0"
+    flutterVersionName = "1.0.0"
 }
 
 def keystoreProperties = new Properties()
@@ -48,7 +48,12 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.nxg.openclawproot"
+        // Fork application ID: com.openclawtermuxpro.app, deliberately
+        // different from upstream com.nxg.openclawproot so the fork
+        // coexists with the upstream app on one device. The namespace
+        // above and the Kotlin package path stay unchanged (see
+        // "Fork notes" in AGENTS.md).
+        applicationId = "com.openclawtermuxpro.app"
         minSdk = 29
         targetSdk = 36
         versionCode = flutterVersionCode.toInteger()
@@ -88,6 +93,11 @@ dependencies {
     implementation 'org.apache.commons:commons-compress:1.26.0'
     implementation 'org.tukaani:xz:1.9'
     implementation 'com.github.luben:zstd-jni:1.5.6-4@aar'
+    // Privilege paths: Shizuku client (13.1.5 is the latest artifact on
+    // Maven Central; the Shizuku app itself is at v13.6.0). The api
+    // artifact provides the binder API, provider provides ShizukuProvider.
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
 }
 
 flutter {

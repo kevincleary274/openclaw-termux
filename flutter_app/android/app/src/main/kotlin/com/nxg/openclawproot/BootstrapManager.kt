@@ -109,7 +109,10 @@ class BootstrapManager(
                                     .removePrefix("./")
                                     .removePrefix("/")
 
-                                if (name.isEmpty() || name.startsWith("dev/") || name == "dev") {
+                                // Reject Zip-Slip entries: a `..` segment
+                                // would write outside the rootfs (AUDIT.md P1).
+                                if (name.isEmpty() || name.startsWith("dev/") || name == "dev" ||
+                                    isZipSlipName(name)) {
                                     entry = tis.nextEntry
                                     continue
                                 }
@@ -132,6 +135,12 @@ class BootstrapManager(
                                         val target = entry.linkName
                                             .removePrefix("./")
                                             .removePrefix("/")
+                                        // Reject a target that escapes the
+                                        // rootfs (Zip-Slip via hard link).
+                                        if (isZipSlipName(target)) {
+                                            entry = tis.nextEntry
+                                            continue
+                                        }
                                         val targetFile = File(rootfsDir, target)
                                         outFile.parentFile?.mkdirs()
                                         try {
@@ -322,7 +331,9 @@ class BootstrapManager(
                                         .removePrefix("./")
                                         .removePrefix("/")
 
-                                    if (entryName.isEmpty()) {
+                                    // Reject Zip-Slip entries: a `..`
+                                    // segment would write outside the rootfs.
+                                    if (entryName.isEmpty() || isZipSlipName(entryName)) {
                                         tarEntry = tarIn.nextEntry
                                         continue
                                     }
@@ -344,6 +355,13 @@ class BootstrapManager(
                                             val target = tarEntry.linkName
                                                 .removePrefix("./")
                                                 .removePrefix("/")
+                                            // Reject a target that escapes
+                                            // the rootfs (Zip-Slip via
+                                            // hard link).
+                                            if (isZipSlipName(target)) {
+                                                tarEntry = tarIn.nextEntry
+                                                continue
+                                            }
                                             val targetFile = File(rootfsDir, target)
                                             outFile.parentFile?.mkdirs()
                                             try {
@@ -1352,16 +1370,40 @@ require('/root/.openclaw/proot-compat.js');
 
     /** Read a file from inside the rootfs (e.g. /root/.openclaw/openclaw.json). */
     fun readRootfsFile(path: String): String? {
-        val file = File("$rootfsDir/$path")
+        val file = resolveInsideRootfs(path) ?: return null
         return if (file.exists()) file.readText() else null
     }
 
     /** Write content to a file inside the rootfs, creating parent dirs as needed. */
     fun writeRootfsFile(path: String, content: String) {
-        val file = File("$rootfsDir/$path")
+        val file = resolveInsideRootfs(path)
+            ?: throw IllegalArgumentException("Path escapes the rootfs: $path")
         file.parentFile?.mkdirs()
         file.writeText(content)
     }
+
+    /**
+     * Resolves [path] under the rootfs and returns the file only when its
+     * canonical path stays inside the rootfs. Returns null for a path that
+     * escapes via `..` or a symlink, or that cannot be resolved. All
+     * current Dart callers pass fixed paths, but the API must be safe by
+     * construction (AUDIT.md P1). The check is path-segment based
+     * (canonical root + separator prefix), not a plain string prefix.
+     */
+    private fun resolveInsideRootfs(path: String): File? {
+        return try {
+            val root = File(rootfsDir).canonicalPath
+            val file = File(rootfsDir, path)
+            val canonical = file.canonicalPath
+            if (canonical == root || canonical.startsWith("$root/")) file else null
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    /** True when a tar entry name tries to escape its destination with `..`. */
+    private fun isZipSlipName(name: String): Boolean =
+        name.split("/").contains("..")
 
     /**
      * Create fake /proc and /sys files that are bind-mounted into proot.

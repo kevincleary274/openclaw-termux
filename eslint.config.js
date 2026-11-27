@@ -22,6 +22,13 @@ export default [
     },
   },
   {
-    ignores: ['node_modules/', 'coverage/', 'dist/'],
+    ignores: [
+      'node_modules/',
+      'coverage/',
+      'dist/',
+      // Generated Flutter build output (unit_test_assets, web bundles):
+      // linting it reports errors in files this repo does not own.
+      'flutter_app/build/',
+    ],
   },
 ];

@@ -1,24 +1,32 @@
 class AppConstants {
-  static const String appName = 'OpenClaw';
-  static const String version = '2026.10.20';
-  static const String packageName = 'com.nxg.openclawproot';
+  static const String appName = 'OpenClaw-Termux Pro';
+  static const String version = '1.0.0';
+  // Fork application ID: deliberately different from upstream
+  // com.nxg.openclawproot so the fork coexists with the upstream app on one
+  // device. See "Fork notes" in AGENTS.md. The Kotlin package path
+  // com/nxg/openclawproot is unchanged.
+  static const String packageName = 'com.openclawtermuxpro.app';
 
   /// Matches ANSI escape sequences (e.g. color codes in terminal output).
   static final ansiEscape = RegExp(r'\x1b\[[0-9;]*[a-zA-Z]');
 
+  // Upstream author kept for attribution; the fork is published from a
+  // separate repository. Replace YOUR-GITHUB-USER with your GitHub
+  // username once the fork repo exists (see docs/BUILD-GUIDE.md).
   static const String authorName = 'Mithun Gowda B';
   static const String authorEmail = 'mithungowda.b7411@gmail.com';
-  static const String githubUrl = 'https://github.com/mithun50/openclaw-termux';
+  static const String githubUrl =
+      'https://github.com/YOUR-GITHUB-USER/openclaw-termux-pro';
   static const String license = 'MIT';
 
   static const String githubApiLatestRelease =
-      'https://api.github.com/repos/mithun50/openclaw-termux/releases/latest';
+      'https://api.github.com/repos/YOUR-GITHUB-USER/openclaw-termux-pro/releases/latest';
 
   // Project links
   static const String issuesUrl =
-      'https://github.com/mithun50/openclaw-termux/issues';
+      'https://github.com/YOUR-GITHUB-USER/openclaw-termux-pro/issues';
   static const String releasesUrl =
-      'https://github.com/mithun50/openclaw-termux/releases';
+      'https://github.com/YOUR-GITHUB-USER/openclaw-termux-pro/releases';
   static const String upstreamUrl = 'https://github.com/openclaw/openclaw';
 
   static const String gatewayHost = '127.0.0.1';

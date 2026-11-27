@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings for the privilege paths (workstream 4). Kept in their own
+     file so no existing values file is touched. -->
+<resources>
+    <string name="accessibility_service_description">Lets the OpenClaw agent tap, swipe and type on your behalf when you approve each action. You can turn it off here at any time.</string>
+</resources>

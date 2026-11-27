@@ -8,6 +8,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Intent
 import android.content.IntentFilter
+import android.os.Bundle
 import android.net.Uri
 import android.Manifest
 import android.content.pm.PackageManager
@@ -608,6 +609,28 @@ class MainActivity : FlutterActivity() {
                 }
             }
         )
+
+        // Fork additions: privilege-path channels (Shizuku, ADB, app
+        // control, accessibility, notifications, share) and the WebView
+        // screenshot channel used by the browser engine. UNVERIFIED: no
+        // Gradle build is possible in the fork sandbox; needs a device
+        // or CI build pass.
+        PrivilegeChannels.register(flutterEngine, this)
+        WebViewScreenshot.register(flutterEngine.dartExecutor.binaryMessenger, this)
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // Privilege paths: a cold-start share intent (ACTION_SEND) lands
+        // in the share queue for the agent.
+        ShareIntentHandler.handleIntent(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        // Privilege paths: a warm share intent while the activity is alive.
+        ShareIntentHandler.handleIntent(intent)
     }
 
     private fun requestNotificationPermission() {
@@ -647,20 +670,26 @@ class MainActivity : FlutterActivity() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
+        // The URL carries the gateway auth token in its fragment, so it
+        // must never appear as notification text: notifications are visible
+        // on the lock screen and in the shade. The tap intent still opens
+        // the full URL; only the displayed text is generic (AUDIT.md P1).
+        val displayText = "Tap to open the dashboard"
+
         val notification = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             Notification.Builder(this, URL_CHANNEL_ID)
                 .setContentTitle(title)
-                .setContentText(url)
+                .setContentText(displayText)
                 .setSmallIcon(android.R.drawable.ic_menu_share)
                 .setContentIntent(openPending)
                 .setAutoCancel(true)
-                .setStyle(Notification.BigTextStyle().bigText(url))
+                .setStyle(Notification.BigTextStyle().bigText(displayText))
                 .build()
         } else {
             @Suppress("DEPRECATION")
             Notification.Builder(this)
                 .setContentTitle(title)
-                .setContentText(url)
+                .setContentText(displayText)
                 .setSmallIcon(android.R.drawable.ic_menu_share)
                 .setContentIntent(openPending)
                 .setAutoCancel(true)
