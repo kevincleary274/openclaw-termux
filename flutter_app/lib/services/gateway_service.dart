@@ -38,6 +38,16 @@ class GatewayService {
 
   static String _ts(String msg) => '${DateTime.now().toUtc().toIso8601String()} $msg';
 
+  /// Redacts a dashboard token fragment from a log line before it is
+  /// stored. Gateway stdout prints the tokenised dashboard URL, and
+  /// stored lines are shown in the Logs screen and copied by "copy all
+  /// logs", so the raw token must never reach the ring buffer (AUDIT.md
+  /// P2). Token detection still runs on the raw line above; only the
+  /// stored copy is redacted.
+  static final _tokenFragment = RegExp(r'#token=[0-9a-f]+');
+  static String _redactToken(String line) =>
+      line.replaceAll(_tokenFragment, '#token=[redacted]');
+
   Stream<GatewayState> get stateStream => _stateController.stream;
   GatewayState get state => _state;
 
@@ -119,7 +129,9 @@ class GatewayService {
       // line and O(n²) over a session, and pushed a new state - rebuilding
       // the log UI - for every single line. `openclaw gateway --verbose` emits
       // thousands of lines, so both costs were real.
-      _logRing.addLast(log);
+      // The stored line is redacted: the raw line may carry the tokenised
+      // dashboard URL (see _redactToken). Detection below uses the raw log.
+      _logRing.addLast(_redactToken(log));
       while (_logRing.length > _maxLogLines) {
         _logRing.removeFirst();
       }
@@ -169,7 +181,7 @@ class GatewayService {
 
   /// Append a service-generated log line through the same ring buffer.
   void _appendLog(String message) {
-    _logRing.addLast(_ts(message));
+    _logRing.addLast(_ts(_redactToken(message)));
     while (_logRing.length > _maxLogLines) {
       _logRing.removeFirst();
     }

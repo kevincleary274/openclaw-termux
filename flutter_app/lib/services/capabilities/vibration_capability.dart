@@ -36,11 +36,19 @@ class VibrationCapability extends CapabilityHandler {
       final pattern = params['pattern'] as List<dynamic>?;
 
       if (pattern != null) {
-        // Vibrate with pattern: [wait, vibrate, wait, vibrate, ...]
-        for (final segment in pattern) {
-          final ms = (segment as num).toInt();
-          await Future.delayed(Duration(milliseconds: ms));
-          await HapticFeedback.heavyImpact();
+        // Vibrate with pattern: [wait, vibrate, wait, vibrate, ...].
+        // Even indices are waits (delay only), odd indices vibrate.
+        // HapticFeedback cannot hold a vibration for a duration, so a
+        // vibrate segment fires one impact and then waits out the
+        // segment so the pattern timing still holds.
+        for (var i = 0; i < pattern.length; i++) {
+          final ms = (pattern[i] as num).toInt();
+          if (i.isEven) {
+            await Future.delayed(Duration(milliseconds: ms));
+          } else {
+            await HapticFeedback.heavyImpact();
+            await Future.delayed(Duration(milliseconds: ms));
+          }
         }
       } else {
         // Simple vibrate using platform channel
