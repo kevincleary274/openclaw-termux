@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../constants.dart';
 import '../services/native_bridge.dart';
 import '../services/preferences_service.dart';
+import '../services/snapshot_redaction.dart';
 import 'setup_wizard_screen.dart';
 import 'dashboard_screen.dart';
 
@@ -87,20 +88,22 @@ class _SplashScreenState extends State<SplashScreen>
             }
             final snapshotPath = '$sdcard/Download/openclaw-snapshot-$oldVersion.json';
             final openclawJson = await NativeBridge.readRootfsFile('root/.openclaw/openclaw.json');
-            // Credentials are deliberately excluded: this file lands in shared
-            // storage where any app with storage access can read it. Tokens are
-            // device-bound and are re-derived on the next pairing.
+            // This file lands in shared storage where any app with storage
+            // access can read it, so credentials are stripped from the
+            // config blob before it is embedded: the gateway auth token
+            // and every provider API key are removed, non-secret config
+            // is kept (see docs/AUDIT.md, P0).
             final snapshot = {
               'version': oldVersion,
               'timestamp': DateTime.now().toIso8601String(),
-              'openclawConfig': openclawJson,
+              'openclawConfig': redactSnapshotConfig(openclawJson ?? ''),
               'autoStart': prefs.autoStartGateway,
               'nodeEnabled': prefs.nodeEnabled,
               'nodeGatewayHost': prefs.nodeGatewayHost,
               'nodeGatewayPort': prefs.nodeGatewayPort,
               'note':
                   'Auth tokens and the dashboard URL are omitted on purpose. '
-                  'Re-pair the node after restoring.',
+                  'Re-pair the node and re-enter provider API keys after restoring.',
             };
             await File(snapshotPath).writeAsString(
               const JsonEncoder.withIndent('  ').convert(snapshot),
@@ -183,7 +186,7 @@ class _SplashScreenState extends State<SplashScreen>
               ),
               const SizedBox(height: 24),
               Text(
-                'OpenClaw',
+                AppConstants.appName,
                 style: GoogleFonts.inter(
                   fontSize: 28,
                   fontWeight: FontWeight.w800,

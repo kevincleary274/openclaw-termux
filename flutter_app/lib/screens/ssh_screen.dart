@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../app.dart';
+import '../services/gateway_config.dart';
 import '../services/ssh_service.dart';
 import 'packages_screen.dart';
 
@@ -67,7 +68,23 @@ class _SshScreenState extends State<SshScreen> {
         // Give the service a moment to stop
         await Future.delayed(const Duration(milliseconds: 500));
       } else {
-        final port = int.tryParse(_portController.text.trim()) ?? 8022;
+        // Validate the port: an out-of-range value used to be passed
+        // straight to sshd, which failed and retried 3 times (AUDIT.md P2).
+        final portText = _portController.text.trim();
+        final port = portText.isEmpty
+            ? 8022
+            : GatewayConfig.parsePort(portText);
+        if (port == null) {
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Port must be a number between 1 and 65535'),
+              ),
+            );
+          }
+          // The finally block below resets _toggling.
+          return;
+        }
         await SshService.startSshd(port: port);
         // Give the service a moment to start
         await Future.delayed(const Duration(seconds: 2));
@@ -89,6 +106,16 @@ class _SshScreenState extends State<SshScreen> {
     if (password.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Password cannot be empty')),
+      );
+      return;
+    }
+    // SSH is LAN-reachable as root, so a one-character password is not
+    // acceptable. 8 characters is a floor, not a recommendation.
+    if (password.length < 8) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Password must be at least 8 characters'),
+        ),
       );
       return;
     }

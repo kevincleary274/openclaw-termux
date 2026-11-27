@@ -9,8 +9,10 @@ import '../constants.dart';
 import '../providers/node_provider.dart';
 import '../services/native_bridge.dart';
 import '../services/preferences_service.dart';
+import '../services/snapshot_redaction.dart';
 import '../services/update_service.dart';
 import 'node_screen.dart';
+import 'privilege_screen.dart';
 import 'setup_wizard_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -158,6 +160,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     MaterialPageRoute(builder: (_) => const NodeScreen()),
                   ),
                 ),
+                ListTile(
+                  title: const Text('Privilege and access'),
+                  subtitle: const Text('Shizuku, root, ADB, automation, storage'),
+                  leading: const Icon(Icons.admin_panel_settings),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const PrivilegeScreen()),
+                  ),
+                ),
                 const Divider(),
                 _sectionHeader(theme, 'SYSTEM INFO'),
                 ListTile(
@@ -242,7 +253,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 const Divider(),
                 _sectionHeader(theme, 'ABOUT'),
                 const ListTile(
-                  title: Text('OpenClaw'),
+                  title: Text(AppConstants.appName),
                   subtitle: Text(
                     'AI Gateway for Android\nVersion ${AppConstants.version}',
                   ),
@@ -268,7 +279,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 ListTile(
                   title: const Text('GitHub'),
-                  subtitle: const Text('mithun50/openclaw-termux'),
+                  subtitle: const Text('YOUR-GITHUB-USER/openclaw-termux-pro'),
                   leading: const Icon(Icons.code),
                   trailing: const Icon(Icons.open_in_new, size: 18),
                   onTap: () => launchUrl(
@@ -345,20 +356,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _exportSnapshot() async {
     try {
       final openclawJson = await NativeBridge.readRootfsFile('root/.openclaw/openclaw.json');
-      // Credentials are deliberately excluded: the snapshot is written to
-      // shared storage (Downloads) where any app with storage access can read
-      // it. Tokens are device-bound and re-derived on the next pairing.
+      // The snapshot is written to shared storage (Downloads) where any
+      // app with storage access can read it, so credentials are stripped
+      // from the config blob before it is embedded: the gateway auth
+      // token and every provider API key are removed, non-secret config
+      // is kept. Restoring a snapshot means re-entering keys; that is
+      // deliberate (see docs/AUDIT.md, P0).
       final snapshot = {
         'version': AppConstants.version,
         'timestamp': DateTime.now().toIso8601String(),
-        'openclawConfig': openclawJson,
+        'openclawConfig': redactSnapshotConfig(openclawJson ?? ''),
         'autoStart': _prefs.autoStartGateway,
         'nodeEnabled': _prefs.nodeEnabled,
         'nodeGatewayHost': _prefs.nodeGatewayHost,
         'nodeGatewayPort': _prefs.nodeGatewayPort,
         'note':
             'Auth tokens and the dashboard URL are omitted on purpose. '
-            'Re-pair the node after restoring.',
+            'Re-pair the node and re-enter provider API keys after restoring.',
       };
 
       final path = await _getSnapshotPath();
@@ -475,10 +489,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SnackBar(content: Text("You're on the latest version")),
         );
       }
-    } catch (_) {
+    } catch (e) {
       if (!mounted) return;
+      // Show the reason: when the fork repo URL is still the placeholder,
+      // the message tells the user exactly what to set.
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not check for updates')),
+        SnackBar(content: Text('Could not check for updates: $e')),
       );
     } finally {
       if (mounted) setState(() => _checkingUpdate = false);

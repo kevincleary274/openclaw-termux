@@ -64,7 +64,7 @@ class SensorCapability extends CapabilityHandler {
       return NodeFrame.response('', payload: {
         'sensor': sensor,
         'status': 'no_data',
-        'message': 'Sensor data not available. Sensor reading requires native integration.',
+        'message': 'Sensor data not available on this device.',
       });
     } catch (e) {
       return NodeFrame.response('', error: {

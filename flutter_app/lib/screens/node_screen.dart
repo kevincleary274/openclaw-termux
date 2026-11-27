@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../app.dart';
 import '../providers/node_provider.dart';
+import '../services/gateway_config.dart';
 import '../services/preferences_service.dart';
 import '../widgets/node_controls.dart';
 
@@ -29,7 +30,8 @@ class _NodeScreenState extends State<NodeScreen> {
     final prefs = PreferencesService();
     await prefs.init();
     final host = prefs.nodeGatewayHost ?? '127.0.0.1';
-    final port = prefs.nodeGatewayPort ?? 18789;
+    // Fall back to the resolved gateway port, never a hard-coded literal.
+    final port = prefs.nodeGatewayPort ?? GatewayConfig.port;
     final token = prefs.nodeGatewayToken ?? '';
     setState(() {
       _isLocal = host == '127.0.0.1' || host == 'localhost';
@@ -125,7 +127,12 @@ class _NodeScreenState extends State<NodeScreen> {
                               FilledButton.icon(
                                 onPressed: () {
                                   final host = _hostController.text.trim();
-                                  final port = int.tryParse(_portController.text.trim()) ?? 18789;
+                                  // parsePort validates the range (1..65535)
+                                  // and falls back to the resolved port.
+                                  final port = GatewayConfig.parsePort(
+                                        _portController.text.trim(),
+                                      ) ??
+                                      GatewayConfig.port;
                                   final token = _tokenController.text.trim();
                                   if (host.isNotEmpty) {
                                     provider.connectRemote(host, port,
@@ -183,9 +190,14 @@ class _NodeScreenState extends State<NodeScreen> {
                     _capabilityTile(
                       theme,
                       'Canvas',
-                      'Not available on mobile',
+                      'Browse and screenshot via the in-app browser',
                       Icons.web,
-                      available: false,
+                    ),
+                    _capabilityTile(
+                      theme,
+                      'Battery',
+                      'Read battery level, status and temperature',
+                      Icons.battery_std,
                     ),
                     _capabilityTile(
                       theme,

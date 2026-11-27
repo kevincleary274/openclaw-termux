@@ -36,7 +36,11 @@ class ScreenCapability extends CapabilityHandler {
 
   Future<NodeFrame> _record(Map<String, dynamic> params) async {
     try {
-      final durationMs = params['durationMs'] as int? ?? 5000;
+      // Cap at 60s: an unbounded duration lets a gateway request an
+      // hours-long recording (AUDIT.md P2).
+      final requestedMs = params['durationMs'] as int? ?? 5000;
+      final durationMs =
+          requestedMs < 0 ? 0 : (requestedMs > 60000 ? 60000 : requestedMs);
 
       // This triggers the mandatory user consent dialog every time
       final filePath = await NativeBridge.requestScreenCapture(durationMs);
