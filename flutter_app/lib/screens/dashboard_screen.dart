@@ -16,6 +16,13 @@ import 'packages_screen.dart';
 import 'providers_screen.dart';
 import 'settings_screen.dart';
 import 'ssh_screen.dart';
+import 'browser_screen.dart';
+import 'memory_screen.dart';
+import 'goals_screen.dart';
+import 'jobs_screen.dart';
+import 'tasks_screen.dart';
+import 'workspace_screen.dart';
+import 'voice_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
@@ -26,7 +33,7 @@ class DashboardScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('OpenClaw'),
+        title: const Text(AppConstants.appName),
         actions: [
           IconButton(
             icon: const Icon(Icons.settings),
@@ -188,12 +195,87 @@ class DashboardScreen extends StatelessWidget {
                 );
               },
             ),
+            const SizedBox(height: 20),
+            Padding(
+              padding: const EdgeInsets.only(left: 4, bottom: 8),
+              child: Text(
+                'BROWSER AND PERSONAL',
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: 1.2,
+                ),
+              ),
+            ),
+            StatusCard(
+              title: 'Browser',
+              subtitle: 'Agent-driven browsing with approval gating',
+              icon: Icons.public,
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const BrowserScreen()),
+              ),
+            ),
+            StatusCard(
+              title: 'Memory',
+              subtitle: 'Persistent notes the agent can recall',
+              icon: Icons.psychology_outlined,
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const MemoryScreen()),
+              ),
+            ),
+            StatusCard(
+              title: 'Goals',
+              subtitle: 'Track progress toward your goals',
+              icon: Icons.flag_outlined,
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const GoalsScreen()),
+              ),
+            ),
+            StatusCard(
+              title: 'Scheduled jobs',
+              subtitle: 'One-off and recurring background jobs',
+              icon: Icons.schedule_outlined,
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const JobsScreen()),
+              ),
+            ),
+            StatusCard(
+              title: 'Long tasks',
+              subtitle: 'Multi-step tasks that survive restarts',
+              icon: Icons.task_alt_outlined,
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const TasksScreen()),
+              ),
+            ),
+            StatusCard(
+              title: 'Workspace',
+              subtitle: 'Notes and documents, stored on-device',
+              icon: Icons.description_outlined,
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const WorkspaceScreen()),
+              ),
+            ),
+            StatusCard(
+              title: 'Voice',
+              subtitle: 'Speech input and text-to-speech',
+              icon: Icons.mic_outlined,
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const VoiceScreen()),
+              ),
+            ),
             const SizedBox(height: 24),
             Center(
               child: Column(
                 children: [
                   Text(
-                    'OpenClaw v${AppConstants.version}',
+                    '${AppConstants.appName} v${AppConstants.version}',
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
