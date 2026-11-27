@@ -1,7 +1,7 @@
 name: openclaw
-description: OpenClaw AI Gateway for Android - standalone, no Termux required.
+description: OpenClaw-Termux Pro - OpenClaw AI Gateway for Android, standalone, no Termux required.
 publish_to: 'none'
-version: 2026.10.20+21
+version: 1.0.0+1
 
 environment:
   sdk: '>=3.2.0 <4.0.0'
@@ -27,6 +27,14 @@ dependencies:
   geolocator: ^12.0.0
   flutter_blue_plus: ^1.32.0
   usb_serial: ^0.5.1
+  flutter_secure_storage: ^11.2.0
+  sqflite: ^2.4.6
+  path: ^1.9.1
+  flutter_local_notifications: ^23.0.2
+  workmanager: ^0.10.10
+  flutter_tts: ^4.2.5
+  speech_to_text: ^7.5.0
+  share_plus: ^13.3.1
 
 dev_dependencies:
   flutter_test:

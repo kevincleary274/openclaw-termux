@@ -16,6 +16,17 @@ class UpdateResult {
 
 class UpdateService {
   static Future<UpdateResult> check() async {
+    // The fork ships with a placeholder repository URL until the user
+    // publishes the fork and replaces YOUR-GITHUB-USER in constants.dart.
+    // Fail fast with a clear message instead of hitting the GitHub API
+    // with a URL that can only 404. The caller shows the message.
+    if (AppConstants.githubApiLatestRelease.contains('YOUR-GITHUB-USER')) {
+      throw Exception(
+        'Update check is not configured yet: replace YOUR-GITHUB-USER '
+        'in constants.dart with your GitHub username after publishing '
+        'the fork (see docs/BUILD-GUIDE.md).',
+      );
+    }
     final response = await http.get(
       Uri.parse(AppConstants.githubApiLatestRelease),
       headers: {'Accept': 'application/vnd.github.v3+json'},
@@ -37,9 +48,11 @@ class UpdateService {
   }
 
   /// Returns true if [remote] is newer than [local] by semver comparison.
+  /// Non-numeric segments (for example a pre-release suffix) count as 0
+  /// instead of throwing, so a oddly-shaped tag never breaks the check.
   static bool _isNewer(String remote, String local) {
-    final r = remote.split('.').map(int.parse).toList();
-    final l = local.split('.').map(int.parse).toList();
+    final r = remote.split('.').map((s) => int.tryParse(s) ?? 0).toList();
+    final l = local.split('.').map((s) => int.tryParse(s) ?? 0).toList();
     for (var i = 0; i < 3; i++) {
       final rv = i < r.length ? r[i] : 0;
       final lv = i < l.length ? l[i] : 0;

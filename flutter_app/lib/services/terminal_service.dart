@@ -55,6 +55,14 @@ class TerminalService {
 
     final storageGranted = await NativeBridge.hasStoragePermission();
 
+    // Real device architecture for the fake uname in buildProotArgs.
+    // Previously hard-coded to aarch64, so the terminal PTY reported the
+    // wrong machine on arm and x86_64 devices (AUDIT.md P2).
+    String machine = 'aarch64';
+    try {
+      machine = await NativeBridge.getArch();
+    } catch (_) {}
+
     return {
       'executable': prootPath,
       'rootfsDir': rootfsDir,
@@ -63,6 +71,7 @@ class TerminalService {
       'homeDir': homeDir,
       'libDir': libDir,
       'nativeLibDir': nativeLibDir,
+      'machine': machine,
       'storageGranted': storageGranted.toString(),
       // Host-side proot env - ONLY proot-specific vars.
       // Do NOT set PROOT_NO_SECCOMP (proot-distro doesn't set it).
@@ -83,12 +92,10 @@ class TerminalService {
     final sysFakes = '${config['configDir']}/sys_fakes';
     final rootfsDir = config['rootfsDir']!;
 
-    // Detect architecture for uname struct
-    // flutter_pty runs on the same device, so we can use Dart's Platform
-    String machine = 'aarch64'; // default
-    try {
-      // Will be set by the caller if needed; for now default arm64
-    } catch (_) {}
+    // Machine string for the fake uname struct. Comes from
+    // getProotShellConfig (NativeBridge.getArch); falls back to aarch64
+    // for callers that build a config map by hand.
+    final machine = config['machine'] ?? 'aarch64';
 
     // Full uname struct matching proot-distro command_login
     final kernelRelease = '\\Linux\\localhost\\$_fakeKernelRelease'
